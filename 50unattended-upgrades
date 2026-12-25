@@ -1,0 +1,21 @@
+// Kerlix SecOps Baseline — Step 01: Unattended-Upgrades
+// Place in /etc/apt/apt.conf.d/50unattended-upgrades
+
+// Security patches only (zero feature drift)
+Unattended-Upgrade::Allowed-Origins {
+    "${distro_id}:${distro_codename}-security";
+};
+
+// Clean unused kernels & orphaned dependencies so /boot never fills
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::Remove-New-Unused-Dependencies "true";
+
+// Controlled off-peak reboot only when required (e.g. kernel/glibc)
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-WithUsers "true";
+Unattended-Upgrade::Automatic-Reboot-Time "04:00";
+
+// Log to syslog for Loki/Promtail ingestion
+Unattended-Upgrade::SyslogEnable "true";
+Unattended-Upgrade::SyslogFacility "daemon";
